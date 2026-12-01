@@ -126,7 +126,7 @@ The application uses six in-memory bank accounts.
 | 3 | Dale Steyn |
 | 4 | Jasprit Bumrah |
 | 5 | Hardik Pandya |
-| 6 | Farhan |
+| 6 | AB De villers |
 
 ### Initial Account Configuration
 

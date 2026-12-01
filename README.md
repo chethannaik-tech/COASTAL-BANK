@@ -263,40 +263,6 @@ The GUI displays:
 
 ---
 
-## Java to Python Conversion
-
-The project converts the core Java banking components into Python equivalents.
-
-| Original Java Component | Python Component |
-|---|---|
-| BankingSystem.Account | banking_system.Account |
-| BankingSystem.Bank | banking_system.Bank |
-| ReentrantReadWriteLock | Custom ReadWriteLock |
-| LongAdder counters | Lock-protected integer counters |
-| ConcurrentLinkedQueue | queue.Queue |
-| AtmCustomer | AtmCustomer |
-| OnlineCustomer | OnlineCustomer |
-| Semaphore(3, true) | threading.Semaphore(3) |
-| Java Swing BankingGUI | Tkinter BankingGUI |
-| Swing Event Dispatch Thread | Tkinter main-thread updates using root.after() |
-| GUITest.java | gui_smoke_test.py |
-
-### Runtime Differences
-
-Some Java runtime facilities do not have direct equivalents in Python's standard library.
-
-1. Python does not expose a general-purpose equivalent to Java's ThreadMXBean for identifying JVM-style deadlock cycles and interrupting an arbitrary selected thread.
-
-2. Python does not provide a built-in read-write lock in its standard threading library. This project implements a custom writer-preferring ReadWriteLock.
-
-3. Python's threading.Semaphore does not guarantee FIFO fairness, unlike Java's fair semaphore configuration.
-
-4. Python's Global Interpreter Lock (GIL) and thread scheduler affect the timing and frequency of race-condition outcomes.
-
-5. Python Tkinter GUI updates must be handled through the main GUI thread. The application uses root.after() for scheduled GUI updates.
-
----
-
 ## Automated Testing
 
 The project includes multiple testing approaches.

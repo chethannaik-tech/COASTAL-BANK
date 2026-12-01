@@ -24,8 +24,8 @@ class BankingGUI:
 
         self.root = root
         root.title("COASTAL BANK - Banking Management System")
-        root.geometry("1120x850")
-        root.minsize(980, 720)
+        root.geometry("1120x950")
+        root.minsize(980, 850)
 
         self.safe_mode = True
         self.bank = new_bank(True, 0)
@@ -78,8 +78,6 @@ class BankingGUI:
             "Bold.TLabel",
             font=("Segoe UI", 11, "bold")
         )
-
-        # COASTAL BANK HEADING
 
         heading = tk.Label(
             self.root,
@@ -163,7 +161,6 @@ class BankingGUI:
         ]:
 
             self.table.heading(col, text=title)
-
             self.table.column(
                 col,
                 width=width,
@@ -180,14 +177,9 @@ class BankingGUI:
             text="",
             style="Bold.TLabel"
         )
-
         self.total_label.pack(anchor="w", pady=4)
 
-        self.expected_label = ttk.Label(
-            right,
-            text=""
-        )
-
+        self.expected_label = ttk.Label(right, text="")
         self.expected_label.pack(anchor="w", pady=4)
 
         self.verdict_label = ttk.Label(
@@ -195,7 +187,6 @@ class BankingGUI:
             text="",
             style="Bold.TLabel"
         )
-
         self.verdict_label.pack(anchor="w", pady=4)
 
         ttk.Label(
@@ -211,8 +202,10 @@ class BankingGUI:
             fill="both",
             expand=True,
             padx=10,
-            pady=6
+            pady=4
         )
+
+        self.tabs.configure(height=430)
 
         self.manual = ttk.Frame(self.tabs, padding=12)
         self.sim = ttk.Frame(self.tabs, padding=12)
@@ -237,25 +230,32 @@ class BankingGUI:
         self._sim_tab()
         self._dead_tab()
 
-        # TRANSACTION LOG
+        # TRANSACTION LOG - BOTTOM PANEL
 
         logframe = ttk.LabelFrame(
             self.root,
-            text="Transaction log (thread name, operation, account, amount, result)",
+            text="TRANSACTION LOG",
             padding=6
         )
 
         logframe.pack(
             fill="both",
+            expand=False,
             padx=10,
-            pady=(0, 8)
+            pady=(2, 8)
         )
 
+        log_area = ttk.Frame(logframe)
+        log_area.pack(fill="both", expand=True)
+
         self.logtext = tk.Text(
-            logframe,
+            log_area,
             height=7,
             wrap="none",
-            font=("Consolas", 9)
+            font=("Consolas", 9),
+            bg="#f5f7fa",
+            fg="#17202a",
+            state="normal"
         )
 
         self.logtext.pack(
@@ -265,7 +265,8 @@ class BankingGUI:
         )
 
         sb = ttk.Scrollbar(
-            logframe,
+            log_area,
+            orient="vertical",
             command=self.logtext.yview
         )
 
@@ -275,11 +276,14 @@ class BankingGUI:
             yscrollcommand=sb.set
         )
 
+        log_buttons = ttk.Frame(logframe)
+        log_buttons.pack(fill="x", pady=(4, 0))
+
         ttk.Button(
-            logframe,
-            text="Clear log",
-            command=lambda: self.logtext.delete("1.0", "end")
-        ).pack(anchor="e")
+            log_buttons,
+            text="Clear Log",
+            command=self.clear_log
+        ).pack(side="right", padx=4)
 
     # ==========================================
     # ACCOUNT NAMES
@@ -324,10 +328,7 @@ class BankingGUI:
                 ttk.Combobox(
                     form,
                     textvariable=self.channel,
-                    values=[
-                        "ATM machine",
-                        "Online banking"
-                    ],
+                    values=["ATM machine", "Online banking"],
                     state="readonly",
                     width=25
                 )
@@ -438,7 +439,7 @@ class BankingGUI:
 
         ttk.Label(
             form,
-            text="Demo PIN: account n = 1000 + n (account 1 → 1001)"
+            text="Demo PIN: account n = 1000 + n (account 1 = 1001)"
         ).grid(
             row=7,
             column=0,
@@ -509,7 +510,6 @@ class BankingGUI:
             text="Start simulation",
             command=self.start_sim
         )
-
         self.start_btn.pack(side="left", padx=4)
 
         self.stop_btn = ttk.Button(
@@ -518,7 +518,6 @@ class BankingGUI:
             command=self.stop_sim,
             state="disabled"
         )
-
         self.stop_btn.pack(side="left", padx=4)
 
         self.sim_status = ttk.Label(
@@ -526,14 +525,12 @@ class BankingGUI:
             text="Idle",
             style="Bold.TLabel"
         )
-
         self.sim_status.pack(anchor="w", pady=4)
 
         self.progress = ttk.Progressbar(
             self.sim,
             maximum=100
         )
-
         self.progress.pack(fill="x", pady=5)
 
         self.sim_info = tk.Text(
@@ -541,7 +538,6 @@ class BankingGUI:
             height=7,
             wrap="word"
         )
-
         self.sim_info.pack(
             fill="both",
             expand=True,
@@ -591,7 +587,6 @@ class BankingGUI:
             text="Run DEADLOCK demo (naive lock order)",
             command=lambda: self.run_deadlock(True)
         )
-
         self.dead_btn.pack(side="left", padx=4)
 
         self.fixed_btn = ttk.Button(
@@ -599,7 +594,6 @@ class BankingGUI:
             text="Run FIXED version (ordered locking)",
             command=lambda: self.run_deadlock(False)
         )
-
         self.fixed_btn.pack(side="left", padx=4)
 
         self.dead_status = ttk.Label(
@@ -607,7 +601,6 @@ class BankingGUI:
             text="Not run yet",
             style="Bold.TLabel"
         )
-
         self.dead_status.pack(anchor="w", pady=8)
 
         self.dead_log = tk.Text(
@@ -615,11 +608,7 @@ class BankingGUI:
             height=12,
             wrap="word"
         )
-
-        self.dead_log.pack(
-            fill="both",
-            expand=True
-        )
+        self.dead_log.pack(fill="both", expand=True)
 
     # ==========================================
     # LOGGING
@@ -632,24 +621,30 @@ class BankingGUI:
         widget.insert("end", msg + "\n")
         widget.see("end")
 
+    def clear_log(self):
+        self.logtext.delete("1.0", "end")
+        self.log_queue = queue.Queue()
+
+        if hasattr(self.bank, "journal"):
+            while True:
+                try:
+                    self.bank.journal.get_nowait()
+                except queue.Empty:
+                    break
+
     def _drain_bank_log(self):
 
         lines = []
 
         while True:
-
             try:
-                lines.append(
-                    self.bank.journal.get_nowait()
-                )
-
+                lines.append(self.bank.journal.get_nowait())
             except queue.Empty:
                 break
 
         if lines:
 
             if len(lines) > 60:
-
                 self._append(
                     self.logtext,
                     f"... {len(lines)-60} earlier transactions not shown ..."
@@ -670,7 +665,6 @@ class BankingGUI:
             self.table.delete(item)
 
         for aid, holder, balance in rows:
-
             self.table.insert(
                 "",
                 "end",
@@ -678,11 +672,7 @@ class BankingGUI:
             )
 
         total = sum(x[2] for x in rows)
-
-        mn = min(
-            (x[2] for x in rows),
-            default=0
-        )
+        mn = min((x[2] for x in rows), default=0)
 
         self.total_label.config(
             text=f"Actual total in bank: Rs. {total:,}"
@@ -690,8 +680,7 @@ class BankingGUI:
 
         self.atm_label.config(
             text=(
-                f"ATM machines in use: "
-                f"{3-self.atm_slots._value} / 3 "
+                f"ATM machines available: 3 "
                 f"    Cash dispensed: Rs. {self.dispenser.sum():,}"
             )
         )
@@ -752,13 +741,11 @@ class BankingGUI:
         self._drain_bank_log()
 
         while True:
-
             try:
                 self._append(
                     self.logtext,
                     self.log_queue.get_nowait()
                 )
-
             except queue.Empty:
                 break
 
@@ -783,6 +770,13 @@ class BankingGUI:
 
     def reset_bank(self, why):
 
+        if self.in_flight:
+            messagebox.showwarning(
+                "Bank busy",
+                "Please wait for current manual transactions to finish."
+            )
+            return
+
         self.abandon_sim()
 
         self.bank = new_bank(
@@ -791,11 +785,9 @@ class BankingGUI:
         )
 
         self.dispenser = SimulatedDispenser()
-
         self.manual_status.config(text=" ")
 
         self.log("[INFO] " + why)
-
         self.refresh()
 
     def change_mode(self, safe):
@@ -823,15 +815,10 @@ class BankingGUI:
 
         try:
 
-            acct = int(
-                self.account.get().split(" - ")[0]
-            )
-
+            acct = int(self.account.get().split(" - ")[0])
             pin = int(self.pin.get())
 
-            to = int(
-                self.dest.get().split(" - ")[0]
-            )
+            to = int(self.dest.get().split(" - ")[0])
 
             amt = (
                 0
@@ -839,13 +826,22 @@ class BankingGUI:
                 else int(self.amount.get())
             )
 
+            if kind != "BALANCE" and amt <= 0:
+                raise ValueError
+
         except ValueError:
 
             messagebox.showerror(
                 "Invalid input",
-                "Enter a numeric PIN and whole-number amount."
+                "Enter a numeric PIN and a positive whole-number amount."
             )
+            return
 
+        if kind == "TRANSFER" and acct == to:
+            messagebox.showerror(
+                "Invalid transfer",
+                "Source and destination accounts must be different."
+            )
             return
 
         if self.bank.login(acct, pin) != Result.OK:
@@ -854,13 +850,10 @@ class BankingGUI:
                 "Login failed",
                 "Wrong PIN or account."
             )
-
             return
 
         b = self.bank
-
         atm = self.channel.get() == "ATM machine"
-
         disp = self.dispenser
 
         self.in_flight += 1
@@ -906,15 +899,20 @@ class BankingGUI:
 
                     msg = (
                         f"Transfer {r.value}: account {acct} "
-                        f"→ {to}, Rs. {amt:,}"
+                        f"-> {to}, Rs. {amt:,}"
                     )
 
-                self.log("[MANUAL] " + msg)
+                self.log(
+                    f"[MANUAL] [{threading.current_thread().name}] {msg}"
+                )
 
                 self.root.after(
                     0,
-                    lambda: self.manual_status.config(text=msg)
+                    lambda m=msg: self.manual_status.config(text=m)
                 )
+
+            except Exception as e:
+                self.log(f"[ERROR] Manual transaction failed: {e}")
 
             finally:
 
@@ -949,7 +947,6 @@ class BankingGUI:
                 "Simulation",
                 "Choose at least one customer thread."
             )
-
             return
 
         b = self.bank
@@ -961,12 +958,8 @@ class BankingGUI:
         self.sim_customers = []
         self.sim_stopped = False
 
-        self.sim_baseline = (
-            b.ok_ops + b.failed_ops
-        )
-
+        self.sim_baseline = b.ok_ops + b.failed_ops
         self.sim_total_ops = (atms + web) * ops
-
         self.sim_running = True
 
         n = len(b.accounts)
@@ -985,7 +978,6 @@ class BankingGUI:
             )
 
             c.think_ms = think
-
             self.sim_customers.append(c)
 
             self.sim_threads.append(
@@ -1007,7 +999,6 @@ class BankingGUI:
             )
 
             c.think_ms = think
-
             self.sim_customers.append(c)
 
             self.sim_threads.append(
@@ -1020,7 +1011,6 @@ class BankingGUI:
 
         self.start_btn.config(state="disabled")
         self.stop_btn.config(state="normal")
-
         self.progress["value"] = 0
 
         self.sim_status.config(
@@ -1032,7 +1022,7 @@ class BankingGUI:
 
         self._append(
             self.sim_info,
-            f"Started {atms+web} customer threads × {ops} "
+            f"Started {atms+web} customer threads x {ops} "
             f"transactions, mode {'SAFE' if b.safe else 'UNSAFE'}."
         )
 
@@ -1114,7 +1104,6 @@ class BankingGUI:
         )
 
         self.log("[SIM] " + self.sim_status.cget("text"))
-
         self.refresh()
 
     def abandon_sim(self):
@@ -1159,14 +1148,12 @@ class BankingGUI:
             b.hold_ms = 300
 
             self.log(
-                "[DEMO] ATM-1: transfer Rs.100 from account 1 to 2 "
-                "| WEB-1: transfer Rs.100 from account 2 to 1 ("
+                "[DEMO] ATM-1 and WEB-1 started: "
                 + (
                     "naive lock order"
                     if naive
                     else "ordered locking"
                 )
-                + ")"
             )
 
             if naive:
@@ -1178,7 +1165,6 @@ class BankingGUI:
                 def runner(frm, to, name):
 
                     a = b.accounts[frm]
-
                     guard = a.lock.write_lock()
                     guard.__enter__()
 
@@ -1192,7 +1178,6 @@ class BankingGUI:
                                 raise InterruptedError
 
                         other = b.accounts[to]
-
                         g = other.lock.write_lock()
                         g.__enter__()
 
@@ -1203,15 +1188,12 @@ class BankingGUI:
                             g.__exit__(None, None, None)
 
                     except InterruptedError:
-
                         out[name] = "ABORTED"
 
                     except Exception as e:
-
                         out[name] = e
 
                     finally:
-
                         guard.__exit__(None, None, None)
 
                 t1 = threading.Thread(
@@ -1234,24 +1216,14 @@ class BankingGUI:
                 stuck = t1.is_alive() and t2.is_alive()
 
                 if stuck:
-
                     self.log(
-                        "    Python deadlock demonstration: "
-                        "both threads hold one account lock "
+                        "Both threads hold one account lock "
                         "and wait for the other."
                     )
-
                     cancel.set()
 
                 t1.join(2)
                 t2.join(2)
-
-                if stuck and out.get("ATM-1") is None:
-
-                    self.log(
-                        "    ATM-1 chosen as deadlock victim: "
-                        "transaction aborted, locks released"
-                    )
 
                 result = (
                     f"DEADLOCK detected. Victim ATM-1 aborted, "
@@ -1290,9 +1262,11 @@ class BankingGUI:
                 stuck = t1.is_alive() or t2.is_alive()
 
                 result = (
-                    f"No deadlock: both transfers completed. "
+                    "No deadlock: both transfers completed. "
                     f"Balances: acc1={b.accounts[1].balance:,}, "
                     f"acc2={b.accounts[2].balance:,}"
+                    if not stuck
+                    else "Fixed version timed out. Check locking implementation."
                 )
 
             self.log("[DEMO] " + result)
@@ -1334,9 +1308,7 @@ class BankingGUI:
 def main():
 
     root = tk.Tk()
-
     BankingGUI(root)
-
     root.mainloop()
 
 

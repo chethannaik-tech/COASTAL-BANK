@@ -4,9 +4,6 @@
 
 
 COASTAL BANK is an educational banking simulation developed using Python and Tkinter. The project demonstrates multithreading, synchronization, race conditions, deadlocks, ATM operations, online banking, and concurrent transaction processing.
-
-The main objective is to reproduce the core functionality and concurrency concepts of the original Java application using Python.
-
 ---
 
 ## 📌 Project Overview

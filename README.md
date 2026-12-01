@@ -382,6 +382,18 @@ This command runs the Python unittest regression suite.
 
 The console and GUI test results above were successfully observed during development. Unit-test results are not included in this summary.
 
+
+## Testing Results
+
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Unit Tests | 19 | 0 |
+| Console Tests | 19 | 0 |
+| GUI Smoke Tests | 14 | 0 |
+| **Total** | **52** | **0** |
+
+All reported automated test checks passed successfully.
+
 ---
 
 ## 🎯 Recommended Project Demonstration

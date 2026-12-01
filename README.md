@@ -1,7 +1,7 @@
 
 # 🏦 COASTAL BANK – Multithreaded Banking & ATM Management System
 
-A Python conversion of the original Java Swing Banking ATM Assignment.
+
 
 COASTAL BANK is an educational banking simulation developed using Python and Tkinter. The project demonstrates multithreading, synchronization, race conditions, deadlocks, ATM operations, online banking, and concurrent transaction processing.
 
@@ -110,7 +110,7 @@ The application uses six in-memory demo accounts.
 | 3 | Dale Steyn | ₹10,000 |
 | 4 | Jasprit Bumrah | ₹10,000 |
 | 5 | Hardik Pandya | ₹10,000 |
-| 6 | Farhan | ₹10,000 |
+| 6 | AB de Villers | ₹10,000 |
 
 ### Initial Bank Configuration
 
@@ -240,38 +240,6 @@ The dashboard displays:
 | Deadlock | Circular waiting between threads |
 | Ordered Locking | Acquiring locks in a consistent order |
 | Critical Section | Deposit, withdrawal and transfer operations |
-
----
-
-## ☕ Java to Python Conversion
-
-This project converts the core Java banking components into Python equivalents.
-
-| Original Java Component | Python Equivalent |
-|---|---|
-| BankingSystem.Account | banking_system.Account |
-| BankingSystem.Bank | banking_system.Bank |
-| ReentrantReadWriteLock | Custom ReadWriteLock |
-| LongAdder | Lock-protected integer counters |
-| ConcurrentLinkedQueue | queue.Queue |
-| AtmCustomer | AtmCustomer |
-| OnlineCustomer | OnlineCustomer |
-| Semaphore(3, true) | threading.Semaphore(3) |
-| Java Swing BankingGUI | Tkinter BankingGUI |
-| Swing Event Dispatch Thread | Tkinter root.after() |
-| GUITest.java | gui_smoke_test.py |
-
-### Implementation Differences
-
-1. Python does not provide a direct standard-library equivalent to Java's ThreadMXBean for general deadlock-cycle detection and arbitrary thread interruption.
-
-2. Python does not include a built-in read-write lock in its standard threading library. This project implements a custom writer-preferring ReadWriteLock.
-
-3. Python's threading.Semaphore does not guarantee FIFO fairness, unlike Java's fair semaphore configuration.
-
-4. Python's Global Interpreter Lock (GIL) and thread scheduler affect the frequency and timing of race-condition outcomes.
-
-5. Tkinter GUI updates are scheduled through the main GUI thread using root.after().
 
 ---
 

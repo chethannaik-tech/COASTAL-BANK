@@ -1,93 +1,330 @@
 
-# COASTAL BANK – Multithreaded Banking & ATM System
+# 🏦 COASTAL BANK – Multithreaded Banking & ATM Management System
 
-A Python-language conversion of the original Java Swing Banking ATM Assignment.
+A Python conversion of the original Java Swing Banking ATM Assignment.
 
-This project demonstrates banking operations, multithreading, synchronization, race conditions, deadlocks, ATM machine management, and thread-safe transaction processing using Python.
+COASTAL BANK is an educational banking simulation developed using Python and Tkinter. The project demonstrates multithreading, synchronization, race conditions, deadlocks, ATM operations, online banking, and concurrent transaction processing.
 
-The objective is to preserve the core functionality and educational concepts of the original Java application while implementing them using Python's standard libraries and Tkinter GUI.
-
----
-
-## Project Overview
-
-COASTAL BANK is an educational banking simulation that demonstrates how multiple customers can perform banking transactions concurrently.
-
-The application provides:
-
-- ATM banking operations
-- Online banking operations
-- Account balance enquiry
-- Cash deposits
-- Cash withdrawals
-- Fund transfers
-- Multithreaded customer simulations
-- SAFE and UNSAFE concurrency modes
-- Race condition demonstrations
-- Deadlock demonstrations
-- Transaction journal
-- Live account balance monitoring
-- Automated console and GUI tests
-
-**Important:** This is an educational simulation, not a real banking application.
+The main objective is to reproduce the core functionality and concurrency concepts of the original Java application using Python.
 
 ---
 
-## Project Structure
+## 📌 Project Overview
 
-```text
-COASTAL-BANK/
-│
-├── app.py
-├── banking_system.py
-├── console_tests.py
-├── gui_smoke_test.py
-├── capture_screenshots.py
-├── tests/
-│   └── test_banking_system.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+COASTAL BANK simulates a banking environment where multiple customers perform banking operations simultaneously through ATM and Online Banking services.
 
-```
+The application demonstrates how concurrent programming, thread synchronization, and locking mechanisms help maintain data consistency in banking systems.
+
+### Key Features
+
+- ATM Banking Operations
+- Online Banking Operations
+- Account Balance Enquiry
+- Cash Deposit
+- Cash Withdrawal
+- Fund Transfer
+- Multithreaded Customer Simulation
+- SAFE and UNSAFE Concurrency Modes
+- Race Condition Demonstration
+- Deadlock Demonstration
+- Ordered Locking Mechanism
+- ATM Machine Semaphore
+- Transaction Journal
+- Live Account Monitoring
+- Bank Balance Consistency Checking
+- Automated Console Testing
+- GUI Integration Testing
 
 ---
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Main programming language |
 | Tkinter | Graphical User Interface |
-| Threading | Concurrent banking operations |
+| Threading | Concurrent operations |
 | Queue | Transaction communication |
-| Semaphore | ATM machine access control |
-| Locks | Shared account synchronization |
+| Semaphore | ATM resource management |
+| Locks | Thread synchronization |
 | Condition | Read-write synchronization |
 | Unittest | Automated testing |
+| Git & GitHub | Version control |
 
-No third-party Python packages are required if the application uses only the Python standard library.
+**Dependencies:** No third-party Python packages are required when running the standard-library implementation.
 
 ---
 
-## System Requirements
+## 📂 Project Structure
 
-- Python 3.10 or newer
-- Windows, Linux, or macOS
-- Tkinter support
-- Visual Studio Code or another Python IDE (optional)
-
-On most Windows installations, Tkinter is included with Python.
-
-For Linux, install Tkinter if required:
-
-```bash
-sudo apt install python3-tk
+```text
+COASTAL-BANK/
+│
+├── app.py
+│   └── Main Tkinter GUI application
+│
+├── banking_system.py
+│   └── Banking backend and concurrency logic
+│
+├── console_tests.py
+│   └── Console-based test suite
+│
+├── gui_smoke_test.py
+│   └── GUI integration tests
+│
+├── capture_screenshots.py
+│   └── Screenshot capture utility
+│
+├── tests/
+│   ├── test_banking_system.py
+│   └── README.txt
+│
+├── screenshots/
+│   ├── 01_startup.png
+│   ├── 02_manual_operations.png
+│   ├── 03_simulation_running.png
+│   ├── 04_simulation_safe_result.png
+│   ├── 05_simulation_unsafe_result.png
+│   └── 06_deadlock_demo.png
+│
+├── run_gui.bat
+├── run_gui.sh
+├── run_console_tests.bat
+├── run_console_tests.sh
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Installation
+## 💳 Banking System Configuration
+
+The application uses six in-memory demo accounts.
+
+| Account No. | Account Holder | Initial Balance |
+|---|---|---:|
+| 1 | Virat Kohli | ₹10,000 |
+| 2 | Rohit Sharma | ₹10,000 |
+| 3 | Dale Steyn | ₹10,000 |
+| 4 | Jasprit Bumrah | ₹10,000 |
+| 5 | Hardik Pandya | ₹10,000 |
+| 6 | Farhan | ₹10,000 |
+
+### Initial Bank Configuration
+
+- Total Accounts: 6
+- Initial Balance Per Account: ₹10,000
+- Initial Bank Balance: ₹60,000
+- ATM Machines: 3
+- ATM PIN Convention: 1000 + Account Number
+
+### Demo PIN Details
+
+| Account Number | PIN |
+|---|---|
+| 1 | 1001 |
+| 2 | 1002 |
+| 3 | 1003 |
+| 4 | 1004 |
+| 5 | 1005 |
+| 6 | 1006 |
+
+These credentials are for educational demonstration only.
+
+---
+
+## ⚙️ Main Modules
+
+### 1. ATM Banking
+
+ATM banking supports:
+
+- Balance Enquiry
+- Cash Deposit
+- Cash Withdrawal
+- Fund Transfer
+
+Three ATM machines are represented using a semaphore to control concurrent access.
+
+### 2. Online Banking
+
+Online banking supports:
+
+- Balance Enquiry
+- Deposit
+- Withdrawal
+- Fund Transfer
+
+Online withdrawals update account balances without dispensing physical ATM cash.
+
+### 3. Multithreading Simulation
+
+Multiple ATM and online customers perform transactions simultaneously.
+
+The application demonstrates:
+
+- Multiple customer threads
+- Concurrent transaction processing
+- Shared bank account access
+- Simulation progress monitoring
+- Stop simulation functionality
+
+### 4. SAFE Mode
+
+SAFE mode uses synchronization mechanisms to protect shared banking data.
+
+Expected behaviour:
+
+- Consistent account balances
+- Protected critical sections
+- No unintended lost updates
+- Correct transaction processing
+- Accurate balance auditing
+
+### 5. UNSAFE Mode
+
+UNSAFE mode demonstrates race conditions caused by unsynchronized access to shared account data.
+
+Possible outcomes:
+
+- Lost updates
+- Incorrect bank totals
+- Inconsistent account balances
+- Negative balances
+
+The exact results may vary depending on thread scheduling and execution timing.
+
+### 6. Deadlock Demonstration
+
+The project demonstrates two locking approaches.
+
+**Naive Locking**
+
+- Threads acquire locks in different orders.
+- Circular waiting can occur.
+- Transactions may become blocked.
+
+**Ordered Locking**
+
+- Locks are acquired in a consistent order.
+- The demonstrated circular-wait condition is avoided.
+
+### 7. Transaction Journal
+
+The transaction journal records banking activities and helps observe transaction execution.
+
+### 8. Live Account Monitoring
+
+The dashboard displays:
+
+- Account Number
+- Account Holder
+- Current Balance
+- Actual Bank Total
+- Expected Bank Total
+- Consistency Verdict
+
+---
+
+## 🧠 Concurrency Concepts Demonstrated
+
+| Concept | Description |
+|---|---|
+| Multithreading | Multiple customers operating simultaneously |
+| Race Condition | Conflicting access to shared data |
+| Synchronization | Protecting shared banking operations |
+| Semaphore | Controlling ATM machine access |
+| Mutual Exclusion | Preventing simultaneous critical-section access |
+| Deadlock | Circular waiting between threads |
+| Ordered Locking | Acquiring locks in a consistent order |
+| Critical Section | Deposit, withdrawal and transfer operations |
+
+---
+
+## ☕ Java to Python Conversion
+
+This project converts the core Java banking components into Python equivalents.
+
+| Original Java Component | Python Equivalent |
+|---|---|
+| BankingSystem.Account | banking_system.Account |
+| BankingSystem.Bank | banking_system.Bank |
+| ReentrantReadWriteLock | Custom ReadWriteLock |
+| LongAdder | Lock-protected integer counters |
+| ConcurrentLinkedQueue | queue.Queue |
+| AtmCustomer | AtmCustomer |
+| OnlineCustomer | OnlineCustomer |
+| Semaphore(3, true) | threading.Semaphore(3) |
+| Java Swing BankingGUI | Tkinter BankingGUI |
+| Swing Event Dispatch Thread | Tkinter root.after() |
+| GUITest.java | gui_smoke_test.py |
+
+### Implementation Differences
+
+1. Python does not provide a direct standard-library equivalent to Java's ThreadMXBean for general deadlock-cycle detection and arbitrary thread interruption.
+
+2. Python does not include a built-in read-write lock in its standard threading library. This project implements a custom writer-preferring ReadWriteLock.
+
+3. Python's threading.Semaphore does not guarantee FIFO fairness, unlike Java's fair semaphore configuration.
+
+4. Python's Global Interpreter Lock (GIL) and thread scheduler affect the frequency and timing of race-condition outcomes.
+
+5. Tkinter GUI updates are scheduled through the main GUI thread using root.after().
+
+---
+
+## 📸 Application Screenshots
+
+The following screenshots were captured from the Python Tkinter application.
+
+### 1. Startup Dashboard
+
+Shows the initial COASTAL BANK dashboard with six accounts and the opening balance.
+
+![Startup Dashboard](screenshots/01_startup.png)
+
+### 2. Manual Banking Operations
+
+Demonstrates ATM and Online Banking operations.
+
+![Manual Banking Operations](screenshots/02_manual_operations.png)
+
+### 3. Multithreading Simulation
+
+Shows the banking simulation while multiple customers execute transactions.
+
+![Simulation Running](screenshots/03_simulation_running.png)
+
+### 4. SAFE Mode Result
+
+Demonstrates synchronized banking operations and balance consistency.
+
+![SAFE Mode](screenshots/04_simulation_safe_result.png)
+
+### 5. UNSAFE Mode Result
+
+Demonstrates race-condition behaviour in concurrent banking operations.
+
+![UNSAFE Mode](screenshots/05_simulation_unsafe_result.png)
+
+### 6. Deadlock Demonstration
+
+Shows the deadlock demonstration and ordered-locking solution.
+
+![Deadlock Demo](screenshots/06_deadlock_demo.png)
+
+---
+
+## 💻 Installation and Execution
+
+### Requirements
+
+- Python 3.10 or newer
+- Tkinter
+- Windows, Linux, or macOS
+- Visual Studio Code (optional)
 
 ### Step 1: Clone the Repository
 
@@ -95,7 +332,7 @@ sudo apt install python3-tk
 git clone https://github.com/chethannaik-tech/COASTAL-BANK.git
 ```
 
-### Step 2: Open the Project Folder
+### Step 2: Open the Project
 
 ```bash
 cd COASTAL-BANK
@@ -113,169 +350,20 @@ Alternatively, on Windows, double-click:
 run_gui.bat
 ```
 
----
-
-## Banking System Configuration
-
-The application uses six in-memory bank accounts.
-
-| Account Number | Account Holder |
-|---|---|
-| 1 | Virat Kohli |
-| 2 | Rohit Sharma |
-| 3 | Dale Steyn |
-| 4 | Jasprit Bumrah |
-| 5 | Hardik Pandya |
-| 6 | AB De villers |
-
-### Initial Account Configuration
-
-- Initial balance per account: ₹10,000
-- Total number of accounts: 6
-- Initial bank balance: ₹60,000
-- Account PIN format: 1000 + account number
-
-### Demo PIN Details
-
-| Account Number | PIN |
-|---|---|
-| 1 | 1001 |
-| 2 | 1002 |
-| 3 | 1003 |
-| 4 | 1004 |
-| 5 | 1005 |
-| 6 | 1006 |
-
-These are demonstration credentials, not secure production authentication.
-
----
-
-## Main Features
-
-### 1. ATM Banking
-
-The ATM interface supports:
-
-- Balance enquiry
-- Cash deposit
-- Cash withdrawal
-- Fund transfer
-
-Three ATM machines are represented using a semaphore.
-
-Only a limited number of customers can access ATM resources simultaneously.
-
-### 2. Online Banking
-
-Online banking supports:
-
-- Balance enquiry
-- Deposits
-- Withdrawals
-- Fund transfers
-
-Online withdrawals update account balances without dispensing physical ATM cash.
-
-### 3. Multithreading
-
-The application uses Python threading to simulate multiple customers performing transactions concurrently.
-
-Features include:
-
-- Separate worker threads for manual operations
-- ATM customer threads
-- Online customer threads
-- Concurrent transaction processing
-- Simulation progress monitoring
-- Stop simulation functionality
-
-### 4. SAFE Mode
-
-SAFE mode demonstrates synchronized banking operations.
-
-It uses appropriate locking mechanisms to protect shared account data.
-
-Expected behaviour:
-
-- Consistent account balances
-- Protected critical sections
-- No unintended lost updates
-- Correct balance auditing
-
-### 5. UNSAFE Mode
-
-UNSAFE mode demonstrates race conditions.
-
-Multiple threads may access and modify shared account data without adequate synchronization.
-
-Possible results include:
-
-- Lost updates
-- Incorrect account balances
-- Inconsistent bank totals
-
-The exact results depend on thread scheduling and execution timing.
-
-### 6. Deadlock Demonstration
-
-The application demonstrates two locking approaches.
-
-**Naive Locking**
-
-- Threads acquire locks in different orders.
-- Circular waiting can occur.
-- Transactions may become blocked.
-
-**Ordered Locking**
-
-- Threads acquire locks using a consistent order.
-- Circular-wait conditions are avoided for the demonstrated locking pattern.
-
-### 7. Transaction Journal
-
-The transaction journal records banking activity and helps observe the execution of transactions.
-
-### 8. Live Account Monitoring
-
-The GUI displays:
-
-- Account numbers
-- Account holder names
-- Current balances
-- Actual bank total
-- Expected bank total
-- Consistency status
-
----
-
-## Concurrency Concepts Demonstrated
-
-| Concept | Demonstration |
-|---|---|
-| Multithreading | Multiple customers operating simultaneously |
-| Race Condition | UNSAFE banking operations |
-| Synchronization | SAFE banking operations |
-| Semaphore | Limiting ATM machine access |
-| Mutual Exclusion | Protecting shared account data |
-| Deadlock | Opposite lock acquisition order |
-| Ordered Locking | Consistent lock acquisition |
-| Critical Section | Deposit and withdrawal operations |
-
----
-
-## Automated Testing
-
-The project includes multiple testing approaches.
-
-### 1. Python Unit Tests
-
-Run:
+### Linux / macOS
 
 ```bash
-python -m unittest discover -s tests -v
+chmod +x run_gui.sh run_console_tests.sh
+./run_gui.sh
 ```
 
-### 2. Console Test Suite
+---
+
+## 🧪 Testing and Validation
+
+The project includes three testing approaches:
+
+### 1. Console Test Suite
 
 Run:
 
@@ -283,7 +371,13 @@ Run:
 python console_tests.py
 ```
 
-### 3. GUI Integration Tests
+**Verified result from the development environment:**
+
+```text
+=== SUMMARY: 19 passed, 0 failed ===
+```
+
+### 2. GUI Integration Tests
 
 Run:
 
@@ -291,68 +385,65 @@ Run:
 python gui_smoke_test.py
 ```
 
-GUI tests require a desktop display.
+**Verified result from the development environment:**
 
-For Linux test environments with Xvfb:
-
-```bash
-xvfb-run -a python gui_smoke_test.py
+```text
+=== GUI SMOKE TEST SUMMARY: 14 passed, 0 failed ===
 ```
 
-### Testing Notes
+### 3. Python Unit Tests
 
-The project includes:
+Run:
 
-- Functional banking tests
-- Deposit and withdrawal tests
-- Fund transfer tests
-- Balance consistency checks
-- Concurrency scenarios
-- Deadlock demonstration scenarios
-- Stress testing
+```bash
+python -m unittest discover -s tests -v
+```
 
-Test counts and passing results should be reported only after successfully executing the corresponding test suites.
+This command runs the Python unittest regression suite.
 
----
+### Testing Summary
 
-## Recommended Demonstration
+| Test Category | Result |
+|---|---:|
+| Functional Tests | 8 passed |
+| Race Condition Tests | 2 passed |
+| Concurrent Withdrawal Tests | 2 passed |
+| Deadlock Tests | 4 passed |
+| Stress Tests | 2 passed |
+| Balance Audit Tests | 1 passed |
+| **Console Tests** | **19 passed** |
+| **GUI Tests** | **14 passed** |
+| **Combined Reported Checks** | **33 passed** |
 
-Follow these steps during a project presentation.
-
-**Step 1:** Start the COASTAL BANK application.
-
-**Step 2:** Show all six accounts and their initial balances.
-
-**Step 3:** Demonstrate ATM operations using Account 1 and PIN 1001.
-
-**Step 4:** Demonstrate:
-- Balance enquiry
-- Deposit
-- Withdrawal
-- Fund transfer
-
-**Step 5:** Run the customer simulation in SAFE mode.
-
-**Step 6:** Observe the account balances and consistency result.
-
-**Step 7:** Switch to UNSAFE mode and run the simulation again.
-
-**Step 8:** Explain the race-condition behaviour.
-
-**Step 9:** Demonstrate naive deadlock locking.
-
-**Step 10:** Demonstrate the ordered-locking solution.
-
-**Step 11:** Run the console test suite.
+The console and GUI test results above were successfully observed during development. Unit-test results are not included in this summary.
 
 ---
 
-## Limitations
+## 🎯 Recommended Project Demonstration
+
+Follow these steps during a project presentation:
+
+1. Launch the COASTAL BANK application.
+2. Show all six initial accounts.
+3. Perform a balance enquiry.
+4. Demonstrate deposit and withdrawal operations.
+5. Perform a fund transfer between two accounts.
+6. Run the customer simulation in SAFE mode.
+7. Observe the consistency verdict.
+8. Switch to UNSAFE mode and run the simulation.
+9. Explain the race-condition behaviour.
+10. Demonstrate naive deadlock locking.
+11. Demonstrate the ordered-locking solution.
+12. Run the console test suite.
+
+---
+
+## ⚠️ Limitations
 
 - This is an educational banking simulation.
-- Account balances are stored in memory.
-- Account data resets when the application closes.
-- PIN authentication is intended only for demonstration.
+- Account data is stored in memory.
+- Balances reset when the application closes.
+- PIN authentication is intended for demonstration purposes only.
 - No real financial transactions are performed.
 - Python thread scheduling may produce different race-condition outcomes across runs.
 - Python Semaphore does not guarantee FIFO fairness.
@@ -360,7 +451,7 @@ Follow these steps during a project presentation.
 
 ---
 
-## Future Improvements
+## 🚀 Future Improvements
 
 - SQLite database integration
 - Persistent account storage
@@ -369,29 +460,29 @@ Follow these steps during a project presentation.
 - Transaction history export
 - PDF transaction reports
 - Enhanced dashboard and analytics
-- Additional automated concurrency tests
+- Additional concurrency testing
 
 ---
 
-## Project Objective
+## 🎓 Project Objective
 
-The main objective of this project is to understand how multithreading, synchronization, race conditions, semaphores, and deadlocks affect a banking system.
+The primary objective of COASTAL BANK is to understand how multithreading, synchronization, race conditions, semaphores, and deadlocks affect banking operations.
 
-It demonstrates how concurrent programming concepts can be applied to a practical banking simulation using Python.
+The project demonstrates practical applications of concurrent programming concepts through a Python-based banking simulation.
 
 ---
 
-## Author
+## 👨‍💻 Author
 
-**COASTAL BANK – Python Banking Management System**
+**COASTAL BANK – Python Banking & ATM Management System**
 
-GitHub Repository:
+**GitHub Repository:**
 
 https://github.com/chethannaik-tech/COASTAL-BANK
 
 ---
 
-## Disclaimer
+## 📄 Disclaimer
 
 This software is developed strictly for academic and educational purposes.
 

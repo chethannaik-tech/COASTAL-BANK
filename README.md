@@ -36,35 +36,19 @@ The application provides:
 ## Project Structure
 
 ```text
-Python_Banking_ATM_Complete/
+COASTAL-BANK/
 │
 ├── app.py
-│   └── Tkinter graphical user interface
-│
 ├── banking_system.py
-│   └── Banking backend, accounts, customers,
-│       synchronization and transaction logic
-│
 ├── console_tests.py
-│   └── Console-based test scenarios
-│
 ├── gui_smoke_test.py
-│   └── GUI integration smoke tests
-│
 ├── capture_screenshots.py
-│   └── Python GUI screenshot capture utility
-│
 ├── tests/
-│   ├── test_banking_system.py
-│   └── README.txt
-│
-├── run_gui.bat
-├── run_gui.sh
-├── run_console_tests.bat
-├── run_console_tests.sh
-│
+│   └── test_banking_system.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
+
 ```
 
 ---

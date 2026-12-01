@@ -58,9 +58,6 @@ Python_Banking_ATM_Complete/
 │   ├── test_banking_system.py
 │   └── README.txt
 │
-├── screenshots/
-│   └── Application screenshots (if included)
-│
 ├── run_gui.bat
 ├── run_gui.sh
 ├── run_console_tests.bat

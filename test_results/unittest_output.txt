@@ -1,0 +1,24 @@
+test_audit (test_banking_system.BankingSystemTests.test_audit) ... ok
+test_deposit (test_banking_system.BankingSystemTests.test_deposit) ... ok
+test_invalid_deposit (test_banking_system.BankingSystemTests.test_invalid_deposit) ... ok
+test_invalid_transfer (test_banking_system.BankingSystemTests.test_invalid_transfer) ... ok
+test_invalid_withdraw (test_banking_system.BankingSystemTests.test_invalid_withdraw) ... ok
+test_login (test_banking_system.BankingSystemTests.test_login) ... ok
+test_missing_account_login (test_banking_system.BankingSystemTests.test_missing_account_login) ... ok
+test_negative_balance_prevented_safe (test_banking_system.BankingSystemTests.test_negative_balance_prevented_safe) ... ok
+test_opening_balances (test_banking_system.BankingSystemTests.test_opening_balances) ... ok
+test_overdraft (test_banking_system.BankingSystemTests.test_overdraft) ... ok
+test_safe_parallel_deposits (test_banking_system.BankingSystemTests.test_safe_parallel_deposits) ... ok
+test_safe_parallel_withdrawals (test_banking_system.BankingSystemTests.test_safe_parallel_withdrawals) ... ok
+test_same_account (test_banking_system.BankingSystemTests.test_same_account) ... ok
+test_snapshot (test_banking_system.BankingSystemTests.test_snapshot) ... ok
+test_transfer_only_transaction (test_banking_system.BankingSystemTests.test_transfer_only_transaction) ... ok
+test_transfer_pair_total (test_banking_system.BankingSystemTests.test_transfer_pair_total) ... ok
+test_unknown_account_deposit (test_banking_system.BankingSystemTests.test_unknown_account_deposit) ... ok
+test_unknown_account_transfer (test_banking_system.BankingSystemTests.test_unknown_account_transfer) ... ok
+test_withdraw (test_banking_system.BankingSystemTests.test_withdraw) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.006s
+
+OK

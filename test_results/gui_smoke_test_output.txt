@@ -1,0 +1,16 @@
+  [PASS] GUI creates three tabs
+  [PASS] Startup has six accounts and Rs.60,000
+  [PASS] Startup verdict is CONSISTENT
+  [PASS] Manual deposit updates account 1 to Rs.10,500
+  [PASS] ATM withdrawal updates balance and cash dispenser
+  [PASS] Transfer updates source and destination balances
+  [PASS] Bank remains consistent after manual transactions
+  [PASS] Reset restores six accounts to Rs.10,000
+  [PASS] SAFE simulation finishes and progress reaches 100%
+  [PASS] SAFE simulation preserves bank consistency
+  [PASS] UNSAFE mode selection resets bank
+  [PASS] Switching back to SAFE mode works
+  [PASS] Fixed ordered-locking deadlock demo completes
+  [PASS] Naive locking demo detects deadlock and recovers
+
+=== GUI SMOKE TEST SUMMARY: 14 passed, 0 failed ===

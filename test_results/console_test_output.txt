@@ -1,0 +1,45 @@
+=== MULTITHREADED BANKING / ATM SYSTEM : PYTHON TEST REPORT ===
+
+[A] Functional tests (single thread)
+  [PASS] A1 deposit 500 -> balance 10500
+  [PASS] A2 withdraw 300 -> balance 10200
+  [PASS] A3 withdraw more than balance rejected, balance unchanged
+  [PASS] A4 zero / negative amounts rejected
+  [PASS] A5 unknown account rejected
+  [PASS] A6 transfer to same account rejected
+  [PASS] A7 wrong PIN rejected, correct PIN accepted
+  [PASS] A8 transfer 700: exact amounts moved, pair total conserved
+
+[B] Race condition: lost updates (10 threads x 1000 deposits of Rs.10, expected 100000)
+    UNSAFE final balance = 10060
+  [PASS] B1 unsafe version loses updates (balance != 100000)
+    SAFE final balance = 100000
+  [PASS] B2 synchronized version is exact (balance == 100000)
+
+[C] Inconsistent balance: two simultaneous withdrawals of Rs.800 from Rs.1000
+    UNSAFE results = [<Result.OK: 'OK'>, <Result.OK: 'OK'>] , final balance = -600
+  [PASS] C1 unsafe version overdraws the account (negative balance)
+    SAFE results = [<Result.INSUFFICIENT_FUNDS: 'INSUFFICIENT_FUNDS'>, <Result.OK: 'OK'>] , final balance = 200
+  [PASS] C2 safe version: exactly one withdrawal succeeds, balance = 200
+
+[D] Deadlock: opposite lock acquisition
+  [PASS] D1 naive locking order deadlocks (detected by controlled lock-cycle demonstration)
+  [PASS] D2 after aborting victim ATM-1, WEB-1 completes: balances 5100 / 4900, total conserved
+  [PASS] D3 ordered locking: same scenario completes, no deadlock
+  [PASS] D4 ordered locking: both transfers applied correctly (5000 / 5000)
+
+[E] Stress: 6 ATM + 6 online customers x 2000 random transactions
+    UNSAFE: expected total 422952, actual total 158021, lowest balance 60
+  [PASS] E1 unsafe bank corrupts data (total mismatch or negative balance)
+    SAFE round 1: ok=22807 rejected=1193 expected=258824 actual=258824 min=166 time=131ms -> PASS
+    SAFE round 2: ok=22368 rejected=1632 expected=308732 actual=308732 min=18887 time=146ms -> PASS
+    SAFE round 3: ok=22287 rejected=1713 expected=322110 actual=322110 min=10550 time=188ms -> PASS
+    SAFE round 4: ok=22419 rejected=1581 expected=358920 actual=358920 min=25636 time=157ms -> PASS
+    SAFE round 5: ok=22629 rejected=1371 expected=349646 actual=349646 min=32677 time=177ms -> PASS
+  [PASS] E2 safe bank: 5 rounds, money conserved, no negative balance, no hang, every txn logged once
+
+[F] Consistent balance enquiry: auditor sums ALL accounts while transfers run
+    audits performed = 86789, inconsistent snapshots = 0, final total = 60000
+  [PASS] F1 at least 100 audits, every one saw exactly Rs.60000 (no half-completed transfer visible)
+
+=== SUMMARY: 19 passed, 0 failed ===
